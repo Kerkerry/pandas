@@ -1,46 +1,32 @@
-import  pandas as pd;
-# What is a DataFrame?
-# A Pandas DataFrame is a 2 dimensional data structure, like a 2 dimensional array, or a table with rows and columns.
-data={
-    "calories":[470,450,560,390],
-    "duration":[50,45,40,35]
-}
-#load data into a DataFrame object:
-df=pd.DataFrame(data);
+# Pandas Read CSV
+# Read CSV Files
+# A simple way to store big data sets is to use CSV files (comma separated files).
+# CSV files contains plain text and is a well know format that can be read by everyone including Pandas.
+# In our examples we will be using a CSV file called 'data.csv'.
+import pandas as pd;
+
+df=pd.read_csv('data.csv');
+# Use to_string() to print the entire DataFrame.
+dftostring=df.to_string();
+# print(dftostring);
+
+
+# If you have a large DataFrame with many rows, Pandas will only return the first 5 rows, and the last 5 rows:
 # print(df)
 
-# Locate Row
-# As you can see from the result above, the DataFrame is like a table with rows and columns.
-# Pandas use the loc attribute to return one or more specified row(s)
-row=df.loc[2]
-# print(row)
-# This example returns a Pandas Series.
 
-# Return row 0 and 1
-row1and2=df.loc[[0,1]];
-# print(row1and2)
-# When using [], the result is a Pandas DataFrame.
+# max_rows
+# The number of rows returned is defined in Pandas option settings.
+# You can check your system's maximum rows with the pd.options.display.max_rows statement.
+# Check the number of maximum returned rows:
+maxrownum=pd.options.display.max_rows
+# print(maxrownum)
+# In my system the number is 60, which means that if the DataFrame contains more than 60 rows, 
+# the print(df) statement will return only the headers and the first and last 5 rows.
+# You can change the maximum rows number with the same statement.
 
-# Named Indexes
-# With the index argument, you can name your own indexes.
-data2={
-    "litres":[150,355,700,455,422],
-    "homes":[2,8,9,5,6]
-}
-
-df1=pd.DataFrame(data2,index=["day 1","day 2","day 3","day 4","day 5"]);
-# print(df1)
-
-# Locate Named Indexes
-# Use the named index in the loc attribute to return the specified row(s).
-# Return "day2"
-day3=df1.loc["day 3"]
-# print(day3)
-
-
-# Load Files Into a DataFrame
-# If your data sets are stored in a file, Pandas can load them into a DataFrame.
-# Load a comma separated file (CSV file) into a DataFrame
-df4=pd.read_csv('data.csv')
-print(df4)
-
+# Increase the maximum number of rows to display the entire DataFrame
+pd.options.display.max_rows=9999
+maxrownumincreased=pd.options.display.max_rows
+df0=pd.read_csv('data.csv')
+print(df0)
