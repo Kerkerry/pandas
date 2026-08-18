@@ -1,32 +1,56 @@
-# Pandas Read CSV
-# Read CSV Files
-# A simple way to store big data sets is to use CSV files (comma separated files).
-# CSV files contains plain text and is a well know format that can be read by everyone including Pandas.
-# In our examples we will be using a CSV file called 'data.csv'.
-import pandas as pd;
+# Pandas Read JSON
+# Read JSON
+# Big data sets are often stored, or extracted as JSON.
+# JSON is plain text, but has the format of an object, and is well known in the world of programming, including Pandas.
+# In our examples we will be using a JSON file called 'data.json'.
+# Load the JSON file into a DataFrame
 
-df=pd.read_csv('data.csv');
-# Use to_string() to print the entire DataFrame.
+import pandas as pd;
+df=pd.read_json("data.json");
 dftostring=df.to_string();
 # print(dftostring);
 
 
-# If you have a large DataFrame with many rows, Pandas will only return the first 5 rows, and the last 5 rows:
-# print(df)
+# Dictionary as JSON
+# JSON = Python Dictionary
+# JSON objects have the same format as Python dictionaries.
+# If your JSON code is not in a file, but in a Python Dictionary, you can load it into a DataFrame directly
 
+# Load a Python Dictionary into a DataFrame
+datadic = {
+  "Duration":{
+    "0":60,
+    "1":60,
+    "2":60,
+    "3":45,
+    "4":45,
+    "5":60
+  },
+  "Pulse":{
+    "0":110,
+    "1":117,
+    "2":103,
+    "3":109,
+    "4":117,
+    "5":102
+  },
+  "Maxpulse":{
+    "0":130,
+    "1":145,
+    "2":135,
+    "3":175,
+    "4":148,
+    "5":127
+  },
+  "Calories":{
+    "0":409,
+    "1":479,
+    "2":340,
+    "3":282,
+    "4":406,
+    "5":300
+  }
+}
 
-# max_rows
-# The number of rows returned is defined in Pandas option settings.
-# You can check your system's maximum rows with the pd.options.display.max_rows statement.
-# Check the number of maximum returned rows:
-maxrownum=pd.options.display.max_rows
-# print(maxrownum)
-# In my system the number is 60, which means that if the DataFrame contains more than 60 rows, 
-# the print(df) statement will return only the headers and the first and last 5 rows.
-# You can change the maximum rows number with the same statement.
-
-# Increase the maximum number of rows to display the entire DataFrame
-pd.options.display.max_rows=9999
-maxrownumincreased=pd.options.display.max_rows
-df0=pd.read_csv('data.csv')
+df0=pd.DataFrame(datadic)
 print(df0)
