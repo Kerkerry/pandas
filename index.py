@@ -1,47 +1,83 @@
-# Pandas - Analyzing DataFrames
-# Viewing the Data
-# One of the most used method for getting a quick overview of the DataFrame, is the head() method.
-# The head() method returns the headers and a specified number of rows, starting from the top.
+# Pandas - Cleaning Data
+# Data cleaning means fixing bad data in your data set.
+
+# Bad data could be:
+#     .Empty cells
+#     .Data in wrong format
+#     .Wrong data
+#     .Duplicates
+
+# Our Data Set
+# In the next chapters we will use this data set
+# The data set contains some empty cells ("Date" in row 22, and "Calories" in row 18 and 28).
+# The data set contains wrong format ("Date" in row 26).
+# The data set contains wrong data ("Duration" in row 7).
+# The data set contains duplicates (row 11 and 12).
+
+
+# Pandas - Cleaning Empty Cells
+# Empty Cells
+# Empty cells can potentially give you a wrong result when you analyze data.
+# Remove Rows
+# One way to deal with empty cells is to remove rows that contain empty cells.
+# This is usually OK, since data sets can be very big, and removing a few rows will not have a big impact on the result.
 import pandas as pd
-
 df=pd.read_csv('data.csv')
-# if the number of rows is not specified, the head() method will return the top 5 rows.
-# Print the first 5 rows of the DataFrame
-h=df.head();
-# print(h);
+# print(df.to_string())
+# new_df=df.dropna()
+# print(new_df.to_string())
+
+# By default, the dropna() method returns a new DataFrame, and will not change the original.
+# If you want to change the original DataFrame, use the inplace = True argument
+
+df0=pd.read_csv('data.csv');
+# df0.dropna(inplace=True)
+# print(df0.to_string())
+# Now, the dropna(inplace = True) will NOT return a new DataFrame, but it will remove all rows containing NULL values from the original DataFrame.2
+
+# Replace Empty Values
+# Another way of dealing with empty cells is to insert a new value instead.
+# This way you do not have to delete entire rows just because of some empty cells.
+# The fillna() method allows us to replace empty cells with a value
+# Replace NULL values with the number 130
+df1=pd.read_csv('data.csv')
+# df1.fillna(130,inplace=True)
+# print(df1.to_string())
+
+# Replace Only For Specified Columns
+# The example above replaces all empty cells in the whole Data Frame.
+# To only replace empty values for one column, specify the column name for the DataFrame
+# Replace NULL values in the "Calories" columns with the number 130
+# df1.fillna({'Calories':130},inplace=True)
+# print(df1.to_string())
 
 
-# There is also a tail() method for viewing the last rows of the DataFrame.
-# The tail() method returns the headers and a specified number of rows, starting from the bottom.
+# Replace Using Mean, Median, or Mode
+# A common way to replace empty cells, is to calculate the mean, median or mode value of the column.
+# Pandas uses the mean() median() and mode() methods to calculate the respective values for a specified column1
+# Calculate the MEAN, and replace any empty values with it
+x=df1['Calories'].mean()
+# df1.fillna({'Calories':x},inplace=True)
+# print(df1.to_string())
+# Mean = the average value (the sum of all values divided by number of values).
 
-# Print the last 5 rows of the DataFrame
-t=df.tail()
-# print(t)
+# Calculate the MEDIAN, and replace any empty values with it
+m=df1['Calories'].median()
+# print('Median is: ',m)
+# df1.fillna({'Calories':m}, inplace=True)
+# print(df1.to_string())
+# Median = the value in the middle, after you have sorted all values ascending.
 
 
-# Info About the Data
-# The DataFrames object has a method called info(), that gives you more information about the data set
-# Print information about the data
-i=df.info()
-# print(i)
-# Result Explained
-# The result tells us there are 169 rows and 4 columns
-#   RangeIndex: 169 entries, 0 to 168
-#   Data columns (total 4 columns):
-# And the name of each column, with the data type
-#  #   Column    Non-Null Count  Dtype  
-#   ---  ------    --------------  -----  
-#    0   Duration  169 non-null    int64  
-#    1   Pulse     169 non-null    int64  
-#    2   Maxpulse  169 non-null    int64  
-#    3   Calories  164 non-null    float64
+# Calculate the MODE, and replace any empty values with it
+n=df1['Calories'].mode()[0]
+# df1.fillna({'Pulse':m,'Calories':n},inplace=True)
+# print(df1.to_string())
+# Mode = the value that appears most frequently.
 
-# Null Values
-# The info() method also tells us how many Non-Null values there are present in each column, 
-# and in our data set it seems like there are 164 of 169 Non-Null values in the "Calories" column.
-# Which means that there are 5 rows with no value at all, in the "Calories" column, for whatever reason.
-# Empty values, or Null values, can be bad when analyzing data, and you should consider removing rows with empty values. 
-# This is a step towards what is called cleaning data, and you will learn more about that in the next chapters.
+
+
+
 
 
 
