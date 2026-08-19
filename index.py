@@ -1,56 +1,47 @@
-# Pandas Read JSON
-# Read JSON
-# Big data sets are often stored, or extracted as JSON.
-# JSON is plain text, but has the format of an object, and is well known in the world of programming, including Pandas.
-# In our examples we will be using a JSON file called 'data.json'.
-# Load the JSON file into a DataFrame
+# Pandas - Analyzing DataFrames
+# Viewing the Data
+# One of the most used method for getting a quick overview of the DataFrame, is the head() method.
+# The head() method returns the headers and a specified number of rows, starting from the top.
+import pandas as pd
 
-import pandas as pd;
-df=pd.read_json("data.json");
-dftostring=df.to_string();
-# print(dftostring);
+df=pd.read_csv('data.csv')
+# if the number of rows is not specified, the head() method will return the top 5 rows.
+# Print the first 5 rows of the DataFrame
+h=df.head();
+# print(h);
 
 
-# Dictionary as JSON
-# JSON = Python Dictionary
-# JSON objects have the same format as Python dictionaries.
-# If your JSON code is not in a file, but in a Python Dictionary, you can load it into a DataFrame directly
+# There is also a tail() method for viewing the last rows of the DataFrame.
+# The tail() method returns the headers and a specified number of rows, starting from the bottom.
 
-# Load a Python Dictionary into a DataFrame
-datadic = {
-  "Duration":{
-    "0":60,
-    "1":60,
-    "2":60,
-    "3":45,
-    "4":45,
-    "5":60
-  },
-  "Pulse":{
-    "0":110,
-    "1":117,
-    "2":103,
-    "3":109,
-    "4":117,
-    "5":102
-  },
-  "Maxpulse":{
-    "0":130,
-    "1":145,
-    "2":135,
-    "3":175,
-    "4":148,
-    "5":127
-  },
-  "Calories":{
-    "0":409,
-    "1":479,
-    "2":340,
-    "3":282,
-    "4":406,
-    "5":300
-  }
-}
+# Print the last 5 rows of the DataFrame
+t=df.tail()
+# print(t)
 
-df0=pd.DataFrame(datadic)
-print(df0)
+
+# Info About the Data
+# The DataFrames object has a method called info(), that gives you more information about the data set
+# Print information about the data
+i=df.info()
+# print(i)
+# Result Explained
+# The result tells us there are 169 rows and 4 columns
+#   RangeIndex: 169 entries, 0 to 168
+#   Data columns (total 4 columns):
+# And the name of each column, with the data type
+#  #   Column    Non-Null Count  Dtype  
+#   ---  ------    --------------  -----  
+#    0   Duration  169 non-null    int64  
+#    1   Pulse     169 non-null    int64  
+#    2   Maxpulse  169 non-null    int64  
+#    3   Calories  164 non-null    float64
+
+# Null Values
+# The info() method also tells us how many Non-Null values there are present in each column, 
+# and in our data set it seems like there are 164 of 169 Non-Null values in the "Calories" column.
+# Which means that there are 5 rows with no value at all, in the "Calories" column, for whatever reason.
+# Empty values, or Null values, can be bad when analyzing data, and you should consider removing rows with empty values. 
+# This is a step towards what is called cleaning data, and you will learn more about that in the next chapters.
+
+
+
